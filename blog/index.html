@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>블로그 — Retroverse Tools</title>
+<meta name="description" content="영상 PD·프리랜서를 위한 견적·단가·계약·AI 툴 구독·업무 자동화 실무 노트. 확인한 수치와 계산 예시로 정리합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gantro2131.github.io/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Retroverse Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="블로그 — Retroverse Tools">
+<meta property="og:description" content="영상 PD·프리랜서를 위한 견적·단가·계약·AI 툴 구독·업무 자동화 실무 노트.">
+<meta property="og:url" content="https://gantro2131.github.io/blog/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181F'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --ink: #111214;
+    --muted: #5E646E;
+    --line: #E3E6EA;
+    --mark: #FFE59A;
+    --dark: #14181F;
+    --on-dark: #FFFFFF;
+    --green: #1B7A3E;
+    --amber: #965700;
+    --r: 20px;
+    --rs: 12px;
+    --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101114;
+      --card: #1B1D22;
+      --fill: #23262D;
+      --ink: #F4F5F7;
+      --muted: #B6BAC4;
+      --line: #2C3038;
+      --mark: rgb(255 205 80 / .28);
+      --green: #6EDB8F;
+      --amber: #F5C36B;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16.5px;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; letter-spacing: -0.02em; line-height: 1.3; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  code {
+    font-family: var(--mono);
+    font-size: .85em;
+    background: var(--fill);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+
+  /* header */
+  .site-head { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .head-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15.5px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  .brand i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: var(--bg); font-style: normal; font-size: 14px; font-weight: 700; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+  .nav a { text-decoration: none; }
+  .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+  /* post */
+  .post { max-width: 760px; margin: 0 auto; padding: 36px 0 40px; }
+  .post-head { margin-bottom: 26px; }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--fill); color: var(--ink); font-size: 12.5px; font-weight: 700; }
+  .post-head h1 { margin-top: 12px; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.28; letter-spacing: -0.03em; }
+  .post-desc { margin-top: 14px; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
+
+  .post-body h2 { margin-top: 46px; padding-top: 6px; font-size: clamp(21px, 3vw, 26px); letter-spacing: -0.025em; }
+  .post-body h3 { margin-top: 30px; font-size: 19px; letter-spacing: -0.02em; }
+  .post-body p { margin-top: 16px; }
+  .post-body h2 + p, .post-body h3 + p { margin-top: 12px; }
+  .post-body strong { font-weight: 700; }
+  .post-body ul, .post-body ol { margin: 14px 0 0; padding-left: 1.4em; }
+  .post-body li { margin-top: 6px; }
+  .post-body li::marker { color: var(--muted); }
+  .post-body ul.checklist { list-style: none; padding-left: 0; }
+  .post-body ul.checklist li { position: relative; padding-left: 28px; margin-top: 9px; }
+  .post-body ul.checklist li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 6px;
+    width: 15px;
+    height: 15px;
+    border: 1.6px solid var(--muted);
+    border-radius: 4px;
+    background: var(--card);
+  }
+  .post-body blockquote {
+    margin: 22px 0 0;
+    padding: 16px 18px;
+    background: var(--card);
+    border-radius: 16px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .post-body blockquote p { margin-top: 10px; }
+  .post-body blockquote p:first-child { margin-top: 0; }
+  .post-body .cta-line { margin-top: 14px; }
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 15.5px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .cta-link:hover { opacity: .9; }
+  .post-body pre {
+    margin: 18px 0 0;
+    padding: 16px 18px;
+    background: #14181F;
+    color: #F4F5F7;
+    border-radius: 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .post-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; border-radius: 0; }
+  .post-body .table-wrap {
+    margin: 18px 0 0;
+    padding: 6px 14px;
+    background: var(--card);
+    border-radius: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+  .post-body th, .post-body td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .post-body tbody tr:last-child td { border-bottom: 0; }
+  .post-body th { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .post-body .ta-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .post-body .ta-c { text-align: center; }
+  .post-body em { font-style: normal; color: var(--muted); }
+
+  /* CTA card */
+  .post-cta {
+    margin-top: 52px;
+    padding: 26px;
+    border-radius: 24px;
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+  .post-cta .kicker { font-size: 12.5px; font-weight: 700; color: rgb(255 255 255 / .72); }
+  .post-cta h2 { margin-top: 6px; font-size: clamp(21px, 3vw, 26px); letter-spacing: -0.02em; }
+  .post-cta p { margin-top: 10px; color: rgb(255 255 255 / .72); font-size: 14.5px; line-height: 1.65; }
+  .post-cta .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    margin-top: 18px;
+    padding: 0 20px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #111214;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .post-cta .btn:hover { opacity: .92; }
+
+  .post-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 26px; font-size: 14.5px; }
+  .post-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .post-nav a:hover { color: var(--ink); }
+
+  /* blog index */
+  .blog-head { max-width: 760px; margin: 0 auto; padding: 40px 0 8px; }
+  .blog-head h1 { font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.03em; }
+  .blog-head p { margin-top: 12px; color: var(--muted); font-size: 16.5px; }
+  .post-list { max-width: 760px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .card { display: block; padding: 22px 24px; background: var(--card); border-radius: var(--r); text-decoration: none; color: inherit; transition: transform 120ms ease-out; }
+  .card:active { transform: scale(.99); }
+  .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
+  .card h2 { margin-top: 10px; font-size: 20px; line-height: 1.4; letter-spacing: -0.02em; }
+  .card p.card-desc { margin-top: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+  .card .more { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 700; }
+
+  /* footer */
+  .site-foot { margin-top: 24px; padding: 30px 0 48px; border-top: 1px solid var(--line); }
+  .foot-in { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 18px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .foot-in a { color: var(--ink); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+
+  @media (min-width: 720px) {
+    .post { padding-top: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="https://gantro2131.github.io/"><i>₩</i>Retroverse Tools</a>
+    <nav class="nav" aria-label="사이트 메뉴">
+      <a href="https://gantro2131.github.io/">Retroverse Tools 홈</a>
+      <a href="./" aria-current="page">블로그 목록</a>
+      <a href="https://gantro2131.github.io/#buy">영상 견적·마진 계산기 Pro</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <header class="blog-head">
+    <p class="post-meta"><span class="pill">영상PD 실무노트</span></p>
+    <h1>Retroverse Tools 블로그</h1>
+    <p>영상 PD·프리랜서를 위한 견적·단가·계약·AI 툴 구독·업무 자동화 실무 노트입니다. 모든 수치는 확인한 기준일과 함께 정리합니다.</p>
+  </header>
+  <div class="post-list">
+    <a class="card" href="./01-video-quote-guide.html">
+      <p class="card-meta"><span class="pill">견적·단가</span><time datetime="2026-12-21">2026-12-21</time><span>읽는 시간 약 9분</span></p>
+      <h2>영상 외주 견적, 감으로 부르면 시급 적자 — 수수료·수정·환산 시급까지 넣는 실무 계산 공식</h2>
+      <p class="card-desc">영상 외주 견적을 감으로 부르면 수정과 플랫폼 수수료에서 시급이 무너집니다. 크몽 수수료, 원천징수 3.3%, 수정 횟수, 작업 시간을 넣어 손익분기 견적가와 실수령 환산 시급을 뽑는 공식을 실제 숫자로 정리했습니다.</p>
+      <span class="more">글 읽기 →</span>
+    </a>
+    <a class="card" href="./02-reels-monthly-pricing.html">
+      <p class="card-meta"><span class="pill">견적·단가</span><time datetime="2026-12-21">2026-12-21</time><span>읽는 시간 약 10분</span></p>
+      <h2>릴스·숏폼 월 관리 대행 단가 — 시장 시세부터 프리랜서 PD가 마진 남기는 설계법까지</h2>
+      <p class="card-desc">릴스·숏폼 월 관리 대행 가격은 월 4·8·12편 기준 24.9만~159만 원까지 폭이 큽니다. 시장 단가 구조와 크몽·숨고·직거래 실수령액, 시간·수정 횟수를 넣어 마진을 남기는 패키지 설계법을 정리했습니다.</p>
+      <span class="more">글 읽기 →</span>
+    </a>
+    <a class="card" href="./03-ai-video-tool-subscriptions.html">
+      <p class="card-meta"><span class="pill">툴·비용</span><time datetime="2026-12-21">2026-12-21</time><span>읽는 시간 약 11분</span></p>
+      <h2>AI 영상·콘텐츠 제작자 구독 조합 — 월 1만·10만·18만 원대 3가지 스택과 고정비 최적화</h2>
+      <p class="card-desc">AI 영상·콘텐츠 제작자가 실제로 쓰는 도구 구독료를 2026년 12월 공식 가격 기준으로 정리했습니다. 월 7,500원·99,200원·180,400원 3가지 스택과 크레딧 소진 계산, 역할 중복을 줄이는 고정비 최적화 규칙을 담았습니다.</p>
+      <span class="more">글 읽기 →</span>
+    </a>
+    <a class="card" href="./04-quote-dispute-clauses.html">
+      <p class="card-meta"><span class="pill">계약·분쟁</span><time datetime="2026-12-21">2026-12-21</time><span>읽는 시간 약 10분</span></p>
+      <h2>영상 견적서에 반드시 넣어야 할 4가지 조항 — 수정 횟수·원본 파일·2차 활용·납기</h2>
+      <p class="card-desc">영상 외주 분쟁은 범위를 말로만 정했을 때 시작됩니다. 수정 횟수, 원본 파일, 2차 활용(사용권), 납기 네 가지 조항을 견적서·계약 메시지에 넣는 문장 예시와 체크리스트로 정리했습니다.</p>
+      <span class="more">글 읽기 →</span>
+    </a>
+    <a class="card" href="./05-creator-toolkit.html">
+      <p class="card-meta"><span class="pill">자동화·생산성</span><time datetime="2026-12-21">2026-12-21</time><span>읽는 시간 약 10분</span></p>
+      <h2>1인 영상 PD·크리에이터 업무 자동화 체크리스트 — 무료·저비용으로 반복 업무 줄이기</h2>
+      <p class="card-desc">1인 영상 PD와 크리에이터가 무료·저비용 도구로 문의·견적·파일 정리·자막·납품·성과 기록을 자동화하는 순서를 체크리스트로 정리했습니다. 0원 스택과 월 1만 원 판단 기준, 하지 말아야 할 자동화까지 담았습니다.</p>
+      <span class="more">글 읽기 →</span>
+    </a>
+  </div>
+  <aside class="post-cta" style="max-width:760px;margin-left:auto;margin-right:auto" aria-label="도구 안내">
+    <p class="kicker">Retroverse Tools</p>
+    <h2>영상 견적·마진 계산기 Pro 보기</h2>
+    <p>작업 시간·목표 시급·플랫폼 수수료를 넣으면 손익분기 견적가·실수령액·환산 시급을 한 화면에서 계산하고, 고객에게 보낼 견적 문구까지 복사할 수 있습니다.</p>
+    <a class="btn" href="https://gantro2131.github.io/">영상 견적·마진 계산기 Pro 보기 →</a>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="https://gantro2131.github.io/"><i>₩</i>Retroverse Tools</a>
+      <p style="margin-top:8px">영상 PD·프리랜서를 위한 실무 계산기와 템플릿을 만듭니다. © 2026 Retroverse Tools</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://gantro2131.github.io/">홈</a>
+      <a href="./">블로그 목록</a>
+      <a href="https://gantro2131.github.io/#buy">계산기 Pro</a>
+      <a href="mailto:rickun2131@gmail.com">rickun2131@gmail.com</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
